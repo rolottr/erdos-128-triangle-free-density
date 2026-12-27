@@ -1,0 +1,32 @@
+name: Lean 4
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check sources, build and audit axioms
+        run: ./verify.sh
+      - name: Reproduce exact arithmetic checks
+        run: |
+          python3 verify.py
+          python3 verify.py --self-test --control
+          result=0
+          python3 verify.py --self-test > "$RUNNER_TEMP/violation.log" 2>&1 || result=$?
+          test "$result" = 10
+          grep -F 'VIOLATION:' "$RUNNER_TEMP/violation.log"

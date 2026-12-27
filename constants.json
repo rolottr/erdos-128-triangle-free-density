@@ -1,0 +1,12 @@
+{
+  "constants": {
+    "alpha": "40",
+    "core": "39/2000",
+    "first": "260",
+    "second": "168",
+    "target": "1/50",
+    "tolerance": "1/15000"
+  },
+  "script": "verify.py",
+  "script_sha256": "d1e1dec69ce7cf734e785cd28fd7a258f6d5832142da91c53b0c391a7302889b"
+}

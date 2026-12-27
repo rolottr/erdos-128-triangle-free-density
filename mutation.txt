@@ -1,0 +1,16 @@
+--- Sparse/Cuts.lean
++++ <temporary>/Mutation.lean
+@@ -133,7 +133,7 @@
+   simp [A,h]
+
+ theorem four (hd : Dense G) (f : V → Fin 4) (hf : ∀ i j, G.Adj i j → f i ≠ f j) :
+-    8 * Fintype.card V ^ 2 < 75 * G.edgeSet.ncard := by
++    9 * Fintype.card V ^ 2 < 75 * G.edgeSet.ncard := by
+   have h := defect G hd f
+   rw [proper G f hf, mul_zero, add_zero] at h
+   exact_mod_cast h
+<temporary>/Mutation.lean:139:2: error: mod_cast has type
+  8 * Fintype.card V ^ 2 < 75 * G.edgeSet.ncard
+but is expected to have type
+  9 * Fintype.card V ^ 2 < 75 * G.edgeSet.ncard
+Mutation rejected as expected
