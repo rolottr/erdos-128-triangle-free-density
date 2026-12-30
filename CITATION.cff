@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software when using its proofs or certificates."
+type: software
+title: "Sparse halves in triangle-free graphs — partial results for Erdős problem 128"
+authors:
+  - family-names: Martini
+    given-names: Nicolas Fernando
+    email: nmartini.dev@gmail.com
+version: "0.2.0"
+license: Apache-2.0
+repository-code: "https://github.com/rolottr/erdos-128-triangle-free-density"

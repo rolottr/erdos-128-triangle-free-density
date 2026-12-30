@@ -1,0 +1,18 @@
+{
+  "script": "verify.py",
+  "script_sha256": "24fc0cfc532f811f1cc9b4da94c11091645680faace24244db305cf608c20825",
+  "certificate": "cert_caseB_n6_396_2500.json",
+  "certificate_sha256": "45e7957095243afc32bbce496b3039406512beaa0ba686686080027cb40d94c4",
+  "constants": {
+    "basis_count": "38",
+    "bound_num": "99",
+    "bound_den": "625",
+    "bound_frac": "99/625",
+    "bound_decimal": "0.1584",
+    "active_lin": "8",
+    "active_psd": "18",
+    "total_rank": "37",
+    "min_slack_exact": "738649381/50000000000000",
+    "min_slack_float": "1.4773e-05"
+  }
+}

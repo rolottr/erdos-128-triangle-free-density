@@ -1,0 +1,1 @@
+{"constants": {"sharp": "1/50", "sigma": "0.00000025", "tests": "23454", "tol": "0.0075"}, "script": "verify.py", "script_sha256": "25789c6f0bd2891a3ef93279af0c61282364de2cfebdc3121a05d459b8297949"}

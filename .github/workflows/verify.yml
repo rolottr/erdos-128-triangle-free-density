@@ -1,0 +1,30 @@
+name: Release verification
+on:
+  push:
+    tags: ['v*']
+  'workflow_dispatch':
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify release manifest coverage
+        run: git ls-files -z -- ':!SHA256SUMS' | xargs -0 sha256sum | diff -u SHA256SUMS -
+      - name: Check upstream statement
+        run: ./check-upstream.sh
+      - name: Build, audit axioms and replay finite checks
+        run: ./verify.sh
+      - name: Check rejection of the mutated cut criterion
+        run: ./mutate.sh
